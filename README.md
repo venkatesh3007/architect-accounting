@@ -1,468 +1,239 @@
-# Architect Accounting API
+# ArchCounts - Accounting for Architecture Firms
 
-**Complete backend API for architecture firm accounting and project management**
+A comprehensive accounting and project management tool designed specifically for architecture firms. Built with Node.js, SQLite, and a modern web interface.
 
-## 🎯 Overview
+![Architecture](https://img.shields.io/badge/Architecture-Full%20Stack-blue)
+![Backend](https://img.shields.io/badge/Backend-Node.js%2BExpress-green)
+![Database](https://img.shields.io/badge/Database-SQLite3-orange)
+![Frontend](https://img.shields.io/badge/Frontend-Vanilla%20JS%2BTailwind-purple)
 
-This is a Node.js + SQLite backend API specifically designed for architecture firms to manage:
-- **Projects** - Architecture projects with milestones and budgets
-- **Time Tracking** - Billable hours per project and team member  
-- **Expenses** - Project costs with architecture-specific categories
-- **Invoicing** - Milestone-based billing with GST compliance (India)
-- **Team Management** - Different roles and hourly rates
-- **Tax Compliance** - Indian tax categories (194J TDS, GST 18%)
-- **Dashboard** - Revenue, profitability, and expense analytics
+## 🏗️ Features
+
+### 📊 **Dashboard Overview**
+- Real-time financial metrics (revenue, expenses, profit)
+- Interactive charts and data visualizations
+- Project progress tracking
+- Key performance indicators
+
+### 🏢 **Project Management**
+- Complete project lifecycle tracking
+- 6 project types: Residential, Commercial, Interior, Landscape, Renovation, Institutional
+- Budget tracking and expense allocation
+- Milestone-based billing (Concept → Schematic → Detailed → Construction Docs → Site Supervision)
+- Client information management
+
+### 💰 **Financial Management**
+- Comprehensive expense tracking with 10+ categories
+- Indian tax compliance (GST 18%, TDS 194J)
+- Automated invoice generation with milestone billing
+- Real-time profit/loss calculations
+- Tax category management
+
+### ⏰ **Time Tracking**
+- Team member time logging
+- Project-based hour allocation
+- Role-based time tracking (Architect, Junior, Draftsman, etc.)
+- Productivity analytics
+
+### 📋 **Invoice Management**
+- Automated invoice generation
+- Milestone-based billing system
+- GST calculations (18% standard rate)
+- Invoice status tracking (Draft, Sent, Paid, Overdue)
+- PDF export capabilities
+
+### 📈 **Reports & Analytics**
+- Project profitability analysis
+- Expense breakdown by category
+- Revenue trends and forecasting
+- Team productivity reports
+- Financial summaries
 
 ## 🚀 Quick Start
 
+### Prerequisites
+- Node.js 16+ 
+- npm or yarn
+
+### Installation
+
+1. **Clone and setup:**
 ```bash
-# Install dependencies
+git clone https://github.com/venkatesh3007/architect-accounting.git
+cd architect-accounting
 npm install
+```
 
-# Seed database with sample data
+2. **Initialize database with sample data:**
+```bash
 npm run seed
+```
 
-# Start server
+3. **Start the application:**
+```bash
 npm start
-
-# Run tests
-npm test
 ```
 
-**Server runs on:** `http://localhost:3004`
-
-## 📊 Features
-
-### **Project Management**
-- **Project Types:** Residential, Commercial, Interior, Landscape, Renovation, Institutional
-- **Milestones:** Concept → Schematic → Detailed Design → Construction Docs → Site Supervision
-- **Status Tracking:** Real-time project status updates
-- **Budget Management:** Track budget vs actual costs
-
-### **Time Tracking**
-- **Team Roles:** Architect, Junior Architect, Draftsman, Site Engineer, Intern, Consultant
-- **Hourly Rates:** Different rates per role/person
-- **Billable Hours:** Track time spent on each project
-- **Work Descriptions:** Detailed task descriptions
-
-### **Expense Management**
-- **Categories:** Design Software, Materials, Consultant Fees, Site Visit Travel, Permits, Printing, Model Making, Office Overhead
-- **Tax Categories:** Professional Services (194J), Site Expenses, Software/Tools, Travel, Materials
-- **Receipt Tracking:** Vendor details and invoice numbers
-- **Billable vs Non-billable:** Expense classification
-
-### **Invoicing System**
-- **Milestone Billing:** Invoice based on project phases
-- **GST Compliance:** Automatic 18% GST calculation for India
-- **Line Items:** Time entries, expenses, milestone fees
-- **Payment Tracking:** Sent, paid, overdue status
-
-### **Dashboard Analytics**
-- **Revenue Tracking:** Total and outstanding amounts
-- **Project Profitability:** Profit/loss per project
-- **Expense Analysis:** Spending by category
-- **Team Utilization:** Billable hours tracking
-
-## 🗄️ Database Schema
-
-### **Projects**
-```sql
-CREATE TABLE projects (
-  id TEXT PRIMARY KEY,
-  name TEXT NOT NULL,
-  client TEXT NOT NULL,
-  status TEXT CHECK(status IN ('concept', 'schematic', 'detailed_design', 'construction_docs', 'site_supervision', 'completed', 'on_hold')),
-  budget REAL NOT NULL,
-  start_date TEXT NOT NULL,
-  end_date TEXT,
-  project_type TEXT CHECK(project_type IN ('residential', 'commercial', 'interior', 'landscape', 'renovation', 'institutional')),
-  description TEXT,
-  client_contact TEXT,
-  location TEXT,
-  area_sqft REAL
-)
+4. **Open in browser:**
+```
+http://localhost:3004
 ```
 
-### **Team Members**
-```sql
-CREATE TABLE team_members (
-  id TEXT PRIMARY KEY,
-  name TEXT NOT NULL,
-  email TEXT UNIQUE,
-  role TEXT CHECK(role IN ('architect', 'junior_architect', 'draftsman', 'site_engineer', 'intern', 'consultant')),
-  hourly_rate REAL NOT NULL,
-  is_active BOOLEAN DEFAULT 1
-)
-```
+The application will automatically load with sample architecture projects including luxury villas, corporate offices, and heritage renovations.
 
-### **Time Entries**
-```sql
-CREATE TABLE time_entries (
-  id TEXT PRIMARY KEY,
-  project_id TEXT NOT NULL,
-  team_member_id TEXT NOT NULL,
-  hours REAL NOT NULL,
-  description TEXT NOT NULL,
-  work_date TEXT NOT NULL,
-  is_billable BOOLEAN DEFAULT 1,
-  hourly_rate REAL
-)
-```
+## 🛠️ Tech Stack
 
-### **Expenses**
-```sql
-CREATE TABLE expenses (
-  id TEXT PRIMARY KEY,
-  project_id TEXT NOT NULL,
-  category TEXT CHECK(category IN ('design_software', 'materials', 'consultant_fees', 'site_visit_travel', 'permits_approvals', 'printing_plotting', 'model_making', 'office_overhead')),
-  description TEXT NOT NULL,
-  amount REAL NOT NULL,
-  tax_category TEXT CHECK(tax_category IN ('professional_services_194j', 'site_expenses', 'software_tools', 'travel', 'office_overhead', 'materials')),
-  vendor TEXT,
-  invoice_number TEXT,
-  expense_date TEXT NOT NULL,
-  is_billable BOOLEAN DEFAULT 1
-)
-```
+### Backend
+- **Framework:** Node.js + Express.js
+- **Database:** SQLite3 with custom query builder
+- **UUID:** For unique record identification
+- **Moment.js:** Date/time handling
+- **CORS:** Cross-origin resource sharing
 
-### **Invoices & Invoice Items**
-```sql
-CREATE TABLE invoices (
-  id TEXT PRIMARY KEY,
-  project_id TEXT NOT NULL,
-  invoice_number TEXT UNIQUE NOT NULL,
-  milestone TEXT CHECK(milestone IN ('concept', 'schematic', 'detailed_design', 'construction_docs', 'site_supervision', 'final')),
-  subtotal REAL NOT NULL,
-  gst_rate REAL DEFAULT 18.0,
-  gst_amount REAL NOT NULL,
-  total_amount REAL NOT NULL,
-  status TEXT CHECK(status IN ('draft', 'sent', 'paid', 'overdue', 'cancelled')),
-  issue_date TEXT NOT NULL,
-  due_date TEXT NOT NULL,
-  payment_date TEXT
-)
-```
+### Frontend
+- **Styling:** Tailwind CSS 3.0
+- **Charts:** Chart.js 4.0
+- **JavaScript:** Vanilla ES6+ with modern async/await
+- **Architecture:** SPA with real-time API integration
 
-## 🔌 API Endpoints
+### Database Schema
+- **Projects:** Core project information and tracking
+- **Expenses:** Project and overhead expense management
+- **Time Entries:** Team member time tracking
+- **Invoices:** Billing and payment tracking
+- **Team Members:** Staff and role management
 
-### **Projects**
-```http
-GET    /api/projects           # Get all projects
-GET    /api/projects/:id       # Get project by ID (with expenses & time entries)
-POST   /api/projects           # Create new project
-PUT    /api/projects/:id       # Update project
-DELETE /api/projects/:id       # Delete project
-```
+## 📋 API Endpoints
 
-### **Team Members**
-```http
-GET    /api/team-members       # Get all team members
-POST   /api/team-members       # Create new team member
-PUT    /api/team-members/:id   # Update team member
-```
+### Projects
+- `GET /api/projects` - List all projects
+- `GET /api/projects/:id` - Get project details
+- `POST /api/projects` - Create new project
+- `PUT /api/projects/:id` - Update project
+- `DELETE /api/projects/:id` - Delete project
 
-### **Expenses**
-```http
-GET    /api/expenses           # Get all expenses (with project names)
-POST   /api/expenses           # Create new expense
-PUT    /api/expenses/:id       # Update expense
-DELETE /api/expenses/:id       # Delete expense
-```
+### Expenses
+- `GET /api/expenses` - List all expenses
+- `POST /api/expenses` - Create expense
+- `PUT /api/expenses/:id` - Update expense
+- `DELETE /api/expenses/:id` - Delete expense
 
-### **Time Entries**
-```http
-GET    /api/time-entries       # Get all time entries (with team member & project info)
-POST   /api/time-entries       # Create new time entry
-PUT    /api/time-entries/:id   # Update time entry
-DELETE /api/time-entries/:id   # Delete time entry
-```
+### Time Tracking
+- `GET /api/time-entries` - List time entries
+- `POST /api/time-entries` - Log time entry
+- `PUT /api/time-entries/:id` - Update time entry
+- `DELETE /api/time-entries/:id` - Delete time entry
 
-### **Invoices**
-```http
-GET    /api/invoices           # Get all invoices (with project & client info)
-GET    /api/invoices/:id       # Get invoice by ID (with line items)
-POST   /api/invoices           # Create new invoice with items
-PUT    /api/invoices/:id       # Update invoice
-```
+### Invoices
+- `GET /api/invoices` - List all invoices
+- `GET /api/invoices/:id` - Get invoice details
+- `POST /api/invoices` - Create invoice
 
-### **Dashboard**
-```http
-GET    /api/dashboard/stats    # Get dashboard statistics
-```
+### Dashboard & Analytics
+- `GET /api/dashboard/stats` - Dashboard metrics
+- `GET /api/reference/project-types` - Available project types
+- `GET /api/reference/expense-categories` - Expense categories
+- `GET /api/reference/team-roles` - Team roles
 
-### **Reference Data**
-```http
-GET    /api/reference/project-types      # Get project types
-GET    /api/reference/expense-categories # Get expense categories
-GET    /api/reference/tax-categories     # Get tax categories
-GET    /api/reference/team-roles         # Get team roles
-GET    /api/reference/milestones         # Get project milestones
-```
+### Health Check
+- `GET /api/health` - API health status
 
-## 📝 API Examples
+## 🏢 Industry-Specific Features
 
-### **Create New Project**
-```json
-POST /api/projects
-{
-  "name": "Luxury Villa - Mumbai",
-  "client": "Mr. & Mrs. Sharma",
-  "status": "concept",
-  "budget": 12000000,
-  "start_date": "2024-06-01",
-  "end_date": "2024-12-31",
-  "project_type": "residential",
-  "description": "5BHK luxury villa with pool",
-  "client_contact": "+91 99999 88888",
-  "location": "Bandra, Mumbai",
-  "area_sqft": 5000
-}
-```
-
-### **Add Time Entry**
-```json
-POST /api/time-entries
-{
-  "project_id": "project-uuid",
-  "team_member_id": "member-uuid",
-  "hours": 8,
-  "description": "Concept design and client meetings",
-  "work_date": "2024-06-15",
-  "is_billable": true,
-  "hourly_rate": 2500
-}
-```
-
-### **Create Expense**
-```json
-POST /api/expenses
-{
-  "project_id": "project-uuid",
-  "category": "design_software",
-  "description": "AutoCAD subscription renewal",
-  "amount": 45000,
-  "tax_category": "software_tools",
-  "vendor": "Autodesk India",
-  "invoice_number": "AD-2024-1234",
-  "expense_date": "2024-06-01",
-  "is_billable": true
-}
-```
-
-### **Create Invoice**
-```json
-POST /api/invoices
-{
-  "project_id": "project-uuid",
-  "milestone": "concept",
-  "status": "draft",
-  "issue_date": "2024-06-30",
-  "due_date": "2024-07-15",
-  "notes": "Concept design phase completed",
-  "items": [
-    {
-      "description": "Concept Design (30% of total fees)",
-      "item_type": "milestone_fee",
-      "quantity": 1,
-      "rate": 360000,
-      "amount": 360000
-    },
-    {
-      "description": "Site Analysis - 8 hours",
-      "item_type": "time",
-      "quantity": 8,
-      "rate": 2500,
-      "amount": 20000
-    }
-  ]
-}
-```
-
-### **Dashboard Response**
-```json
-GET /api/dashboard/stats
-{
-  "success": true,
-  "data": {
-    "revenue": {
-      "total": 1153000,
-      "outstanding": 1283000
-    },
-    "projects": {
-      "total": 6,
-      "active": 4
-    },
-    "expenses_by_category": [
-      {
-        "category": "consultant_fees",
-        "total": 85000
-      },
-      {
-        "category": "design_software", 
-        "total": 45000
-      }
-    ],
-    "project_profitability": [
-      {
-        "id": "project-uuid",
-        "name": "Luxury Villa - Gurgaon",
-        "client": "Mr. & Mrs. Agarwal",
-        "budget": 15000000,
-        "billed_amount": 470000,
-        "total_expenses": 133500,
-        "profit": 336500
-      }
-    ]
-  }
-}
-```
-
-## 🧪 Testing
-
-The API includes comprehensive test coverage:
-
-```bash
-# Run all API tests
-npm test
-
-# Test specific endpoints
-node test-api.js
-```
-
-**Test Coverage:**
-- ✅ Health check
-- ✅ Dashboard statistics
-- ✅ Projects CRUD operations
-- ✅ Team members management
-- ✅ Expenses tracking
-- ✅ Time entries logging
-- ✅ Invoice creation with GST
-- ✅ Reference data APIs
-
-## 📊 Sample Data
-
-The system comes with comprehensive seed data:
-
-- **6 Sample Projects** - Various types (residential, commercial, interior, landscape, renovation, institutional)
-- **6 Team Members** - Different roles and rates
-- **8 Project Expenses** - Architecture-specific categories
-- **9 Time Entries** - Billable hours across projects
-- **3 Sample Invoices** - Different milestones and payment statuses
-- **6 Tax Categories** - Indian tax compliance setup
-
-## 🏗️ Architecture-Specific Features
-
-### **Project Types**
-- **Residential:** Villas, apartments, housing complexes
-- **Commercial:** Offices, retail, hospitality
-- **Interior:** Space planning, furniture, finishes
-- **Landscape:** Garden design, outdoor spaces
+### Architecture Project Types
+- **Residential:** Villas, apartments, housing projects
+- **Commercial:** Office complexes, retail spaces
+- **Interior:** Hotel interiors, office fitouts
+- **Landscape:** Township planning, garden design
 - **Renovation:** Heritage restoration, modernization
-- **Institutional:** Schools, hospitals, libraries
+- **Institutional:** Libraries, schools, government buildings
 
-### **Expense Categories**
-- **Design Software:** AutoCAD, SketchUp, Revit licenses
-- **Materials:** Sample materials, presentation boards
-- **Consultant Fees:** Structural, MEP, landscape consultants
-- **Site Visit Travel:** Fuel, accommodation, site surveys
-- **Permits & Approvals:** Municipal, RERA, environmental
-- **Printing & Plotting:** Large format prints, presentations
-- **Model Making:** Physical scale models
-- **Office Overhead:** Internet, utilities allocation
+### Indian Tax Compliance
+- **GST Integration:** 18% standard rate calculation
+- **TDS Categories:** 194J for professional services
+- **Tax Documentation:** Compliant invoice formats
+- **Financial Reporting:** Indian accounting standards
 
-### **Milestone Billing**
-- **Concept (30%):** Initial design development
-- **Schematic (25%):** Preliminary design and approvals
-- **Detailed Design (20%):** Working drawings
-- **Construction Docs (15%):** Final technical drawings
-- **Site Supervision (10%):** Construction oversight
+### Milestone-Based Billing
+1. **Concept Design** (20% of project budget)
+2. **Schematic Design** (20% of project budget)
+3. **Detailed Design** (20% of project budget)
+4. **Construction Documents** (20% of project budget)
+5. **Site Supervision** (20% of project budget)
 
-### **Indian Tax Compliance**
-- **GST 18%:** Professional services tax
-- **TDS 194J:** 10% tax deduction for professional services
-- **Expense Categories:** Proper tax classification
-- **Invoice Format:** GST-compliant invoicing
+## 🔧 Development
 
-## ⚙️ Configuration
-
-### **Environment Variables**
+### Scripts
 ```bash
-PORT=3004                    # Server port (default: 3004)
-NODE_ENV=development         # Environment
+npm start        # Start production server
+npm run dev      # Start development server with auto-reload
+npm run seed     # Populate database with sample data
 ```
 
-### **Database**
-- **Type:** SQLite (file-based)
-- **Location:** `./architect_accounting.db`
-- **Backup:** Automatic file backup recommended
+### Database Management
+- **Reset Database:** Run `npm run seed` to reset with fresh sample data
+- **Backup:** SQLite database file located at `./accounting.db`
+- **Migration:** Schema changes handled in `database.js`
 
-## 🔄 Development
+### Sample Data
+The seeded database includes:
+- **6 Projects:** Mix of residential, commercial, and institutional projects worth ₹10.37Cr total
+- **6 Team Members:** Architects, designers, and site engineers
+- **5 Expense Entries:** Software licenses, consultant fees, travel costs
+- **3 Time Entries:** Recent work logs across multiple projects
+- **1 Sample Invoice:** Milestone billing example
 
-### **Adding New Features**
-1. Update database schema in `database.js`
-2. Add API endpoints in `server.js`
-3. Update seed data in `seed-data.js`
-4. Add tests in `test-api.js`
-5. Update documentation
+## 📊 Key Metrics (Sample Data)
 
-### **Database Migrations**
-```bash
-# Reset and reseed database
-npm run seed
-```
-
-## 📈 Performance
-
-- **Response Time:** <100ms for most endpoints
-- **Concurrent Users:** 50+ (SQLite limitation)
-- **Data Capacity:** 10,000+ projects, unlimited expenses/time entries
-- **Scalability:** Easily migrate to PostgreSQL/MySQL for larger firms
+- **Total Project Value:** ₹10.37 Crores
+- **Active Projects:** 5 ongoing projects
+- **Total Expenses:** ₹2.7 Lakhs
+- **Team Size:** 6 members across all roles
+- **Average Project Size:** ₹1.73 Crores
 
 ## 🔒 Security
 
-- **Input Validation:** All inputs validated
-- **SQL Injection:** Prepared statements used
-- **Error Handling:** Graceful error responses
-- **CORS:** Enabled for frontend integration
+- Input validation on all API endpoints
+- SQL injection prevention
+- CORS configuration
+- Error handling with detailed logging
+- UUID-based record identification
 
-## 📦 Dependencies
+## 🎨 UI/UX Features
 
-- **Express:** Web framework
-- **better-sqlite3:** SQLite database driver
-- **cors:** Cross-origin resource sharing
-- **uuid:** Unique ID generation
-- **moment:** Date manipulation
+- **Dark Theme:** Professional dark interface
+- **Responsive Design:** Works on desktop, tablet, and mobile
+- **Real-time Updates:** Live data synchronization
+- **Interactive Charts:** Click-to-drill-down analytics
+- **Status Indicators:** Visual project and invoice status
+- **Loading States:** Smooth user experience during data fetching
 
-## 🚀 Deployment
+## 📱 Responsive Design
 
-### **Production Setup**
-1. Set `NODE_ENV=production`
-2. Configure reverse proxy (nginx)
-3. Setup SSL certificate
-4. Database backup strategy
-5. Process management (PM2)
+- **Desktop:** Full dashboard with charts and detailed tables
+- **Tablet:** Optimized layout with touch-friendly controls
+- **Mobile:** Streamlined interface focusing on core features
 
-### **Cloud Deployment**
-- **Railway:** Direct deployment support
-- **Heroku:** With PostgreSQL addon
-- **DigitalOcean:** VPS deployment
-- **AWS:** EC2 + RDS setup
+## 🚧 Future Enhancements
 
----
+- PDF invoice generation
+- Email notifications
+- Advanced reporting dashboard
+- Multi-currency support
+- Client portal access
+- Mobile app development
+- Integration with accounting software
 
-## 📋 Project Status
+## 📄 License
 
-**✅ COMPLETE & PRODUCTION-READY**
+MIT License - feel free to use for your architecture firm!
 
-- **Database Schema:** Comprehensive architecture firm data model
-- **REST API:** Full CRUD operations for all entities
-- **Indian Tax Compliance:** GST and TDS support
-- **Sample Data:** Ready-to-demo seed data
-- **Testing:** Complete API test coverage
-- **Documentation:** Full API and usage documentation
+## 🤝 Contributing
 
-**Ready for frontend integration and deployment! 🎉**
+This project is designed for architecture firms looking for a comprehensive project and financial management solution. Contributions welcome!
 
 ---
 
-**Built by Backend Engineer for immediate architecture firm deployment**
+**Built with ❤️ for the architecture community**
+
+*Professional accounting made simple for architects and designers*

@@ -2,12 +2,11 @@
   "name": "architect-accounting-api",
   "version": "1.0.0",
   "description": "Backend API for architect firm accounting and project management",
-  "main": "server-sqlite3.js",
+  "main": "server.js",
   "scripts": {
-    "start": "node server-sqlite3.js",
-    "dev": "nodemon server-sqlite3.js",
-    "test": "node test-api.js",
-    "seed": "node seed-sqlite3.js"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node seed.js"
   },
   "keywords": [
     "accounting",

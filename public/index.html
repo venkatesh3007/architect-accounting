@@ -102,863 +102,669 @@
         .data-row:hover {
             background-color: rgba(59, 130, 246, 0.05);
         }
-        
-        .chart-container {
-            position: relative;
-            height: 300px;
-            background: #1a1a1a;
-            border: 1px solid #2a2a2a;
-            border-radius: 8px;
-            padding: 20px;
+
+        .loading {
+            opacity: 0.5;
+            pointer-events: none;
         }
-        
-        .form-input {
-            background: #1a1a1a;
-            border: 1px solid #2a2a2a;
-            color: white;
-        }
-        
-        .form-input:focus {
-            border-color: #3b82f6;
-            ring: 2px solid rgba(59, 130, 246, 0.2);
-        }
-        
-        .btn-primary {
-            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
-            border: none;
-            color: white;
-            transition: all 0.3s ease;
-        }
-        
-        .btn-primary:hover {
-            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
-            transform: translateY(-1px);
-        }
-        
-        .gradient-border {
-            background: linear-gradient(90deg, #3b82f6, #10b981, #f59e0b);
-            background-size: 400% 100%;
-            animation: gradient-shift 8s ease infinite;
-        }
-        
-        @keyframes gradient-shift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+
+        .error-message {
+            background-color: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #ef4444;
         }
     </style>
 </head>
 
-<body class="bg-dark-bg text-white min-h-screen">
-    <div class="flex h-screen">
-        
-        <!-- Sidebar Navigation -->
-        <nav class="w-64 bg-dark-card border-r border-dark-border flex-shrink-0">
-            <div class="p-6">
-                <div class="gradient-border p-[1px] rounded-lg mb-8">
-                    <div class="bg-dark-card px-4 py-2 rounded-lg">
-                        <h1 class="text-xl font-bold text-white">🏗️ ArchCounts</h1>
-                        <p class="text-xs text-gray-400">Architect Accounting</p>
-                    </div>
+<body class="text-gray-100 min-h-screen">
+    <!-- Header -->
+    <header class="border-b border-dark-border">
+        <div class="flex items-center justify-between px-6 py-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-primary p-2 rounded-lg">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
                 </div>
-                
-                <ul class="space-y-2">
-                    <li>
-                        <button onclick="showSection('dashboard')" id="nav-dashboard" class="nav-item active w-full text-left px-4 py-3 rounded-r-lg text-sm font-medium">
-                            📊 Dashboard
-                        </button>
-                    </li>
-                    <li>
-                        <button onclick="showSection('projects')" id="nav-projects" class="nav-item w-full text-left px-4 py-3 rounded-r-lg text-sm font-medium">
-                            🏛️ Projects
-                        </button>
-                    </li>
-                    <li>
-                        <button onclick="showSection('expenses')" id="nav-expenses" class="nav-item w-full text-left px-4 py-3 rounded-r-lg text-sm font-medium">
-                            💰 Expenses
-                        </button>
-                    </li>
-                    <li>
-                        <button onclick="showSection('time-tracking')" id="nav-time-tracking" class="nav-item w-full text-left px-4 py-3 rounded-r-lg text-sm font-medium">
-                            ⏱️ Time Tracking
-                        </button>
-                    </li>
-                    <li>
-                        <button onclick="showSection('invoices')" id="nav-invoices" class="nav-item w-full text-left px-4 py-3 rounded-r-lg text-sm font-medium">
-                            📄 Invoices
-                        </button>
-                    </li>
-                    <li>
-                        <button onclick="showSection('reports')" id="nav-reports" class="nav-item w-full text-left px-4 py-3 rounded-r-lg text-sm font-medium">
-                            📈 Reports
-                        </button>
-                    </li>
-                </ul>
+                <div>
+                    <h1 class="text-xl font-bold text-white">ArchCounts</h1>
+                    <p class="text-sm text-gray-400">Professional Accounting for Architects</p>
+                </div>
             </div>
             
-            <!-- User Profile -->
-            <div class="absolute bottom-0 left-0 right-0 p-6 border-t border-dark-border">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 bg-gradient-to-r from-primary to-accent rounded-full flex items-center justify-center">
-                        <span class="text-sm font-bold">AS</span>
-                    </div>
-                    <div class="flex-1">
-                        <p class="text-sm font-medium">Arjun Sharma</p>
-                        <p class="text-xs text-gray-400">Principal Architect</p>
-                    </div>
+            <div class="flex items-center space-x-4">
+                <div class="bg-dark-card px-4 py-2 rounded-lg border border-dark-border">
+                    <div class="text-sm text-gray-400">Status</div>
+                    <div class="text-accent font-semibold" id="connection-status">Connected</div>
                 </div>
             </div>
-        </nav>
-        
-        <!-- Main Content -->
-        <main class="flex-1 overflow-hidden">
-            <div class="h-full overflow-y-auto">
+        </div>
+    </header>
+
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <nav class="w-64 bg-dark-card border-r border-dark-border flex-shrink-0">
+            <div class="p-6 space-y-2">
+                <button onclick="showSection('dashboard')" id="nav-dashboard" class="nav-item active w-full text-left px-4 py-3 rounded-r-lg text-sm font-medium">
+                    <svg class="w-4 h-4 inline mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                    </svg>
+                    Dashboard
+                </button>
                 
-                <!-- Dashboard Section -->
-                <section id="section-dashboard" class="p-6">
-                    <div class="mb-6">
-                        <h1 class="text-2xl font-bold mb-2">Dashboard</h1>
-                        <p class="text-gray-400">Overview of your architecture firm's financials</p>
-                    </div>
-                    
-                    <!-- Revenue Overview Cards -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                        <div class="metric-card p-6 rounded-lg">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="text-gray-400 text-sm font-medium">Total Revenue</p>
-                                    <p class="text-2xl font-bold text-accent">₹48.2L</p>
-                                    <p class="text-xs text-gray-500 mt-1">
-                                        <span class="text-accent">↗ +12% this month</span>
-                                    </p>
-                                </div>
-                                <div class="text-3xl">💰</div>
-                            </div>
-                        </div>
-                        
-                        <div class="metric-card p-6 rounded-lg">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="text-gray-400 text-sm font-medium">Outstanding</p>
-                                    <p class="text-2xl font-bold text-warning">₹12.8L</p>
-                                    <p class="text-xs text-gray-500 mt-1">
-                                        <span class="text-warning">3 overdue invoices</span>
-                                    </p>
-                                </div>
-                                <div class="text-3xl">📄</div>
-                            </div>
-                        </div>
-                        
-                        <div class="metric-card p-6 rounded-lg">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="text-gray-400 text-sm font-medium">Active Projects</p>
-                                    <p class="text-2xl font-bold text-primary">8</p>
-                                    <p class="text-xs text-gray-500 mt-1">
-                                        <span class="text-primary">2 new this week</span>
-                                    </p>
-                                </div>
-                                <div class="text-3xl">🏛️</div>
-                            </div>
-                        </div>
-                        
-                        <div class="metric-card p-6 rounded-lg">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="text-gray-400 text-sm font-medium">This Month Expenses</p>
-                                    <p class="text-2xl font-bold text-danger">₹8.4L</p>
-                                    <p class="text-xs text-gray-500 mt-1">
-                                        <span class="text-gray-400">vs ₹9.2L last month</span>
-                                    </p>
-                                </div>
-                                <div class="text-3xl">📊</div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Charts Row -->
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-                        <!-- Expense Breakdown Chart -->
-                        <div class="metric-card p-6 rounded-lg">
-                            <h3 class="text-lg font-bold mb-4">Expense Breakdown</h3>
-                            <div class="chart-container">
-                                <canvas id="expenseChart"></canvas>
-                            </div>
-                        </div>
-                        
-                        <!-- Project Profitability Chart -->
-                        <div class="metric-card p-6 rounded-lg">
-                            <h3 class="text-lg font-bold mb-4">Project Profitability</h3>
-                            <div class="chart-container">
-                                <canvas id="profitChart"></canvas>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Recent Activity -->
-                    <div class="metric-card p-6 rounded-lg">
-                        <h3 class="text-lg font-bold mb-4">Recent Activity</h3>
-                        <div class="space-y-4">
-                            <div class="flex items-center justify-between p-3 bg-dark-bg rounded-lg">
-                                <div class="flex items-center space-x-3">
-                                    <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center text-xs">📄</div>
-                                    <div>
-                                        <p class="text-sm font-medium">Invoice #INV-2024-089 sent</p>
-                                        <p class="text-xs text-gray-400">Skyline Residence - ₹4.2L</p>
-                                    </div>
-                                </div>
-                                <span class="text-xs text-gray-400">2 hours ago</span>
-                            </div>
-                            
-                            <div class="flex items-center justify-between p-3 bg-dark-bg rounded-lg">
-                                <div class="flex items-center space-x-3">
-                                    <div class="w-8 h-8 bg-warning rounded-full flex items-center justify-center text-xs">💰</div>
-                                    <div>
-                                        <p class="text-sm font-medium">Expense logged: AutoCAD License</p>
-                                        <p class="text-xs text-gray-400">Design Software - ₹1.2L</p>
-                                    </div>
-                                </div>
-                                <span class="text-xs text-gray-400">1 day ago</span>
-                            </div>
-                            
-                            <div class="flex items-center justify-between p-3 bg-dark-bg rounded-lg">
-                                <div class="flex items-center space-x-3">
-                                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-xs">⏱️</div>
-                                    <div>
-                                        <p class="text-sm font-medium">32 hours logged this week</p>
-                                        <p class="text-xs text-gray-400">Corporate Tower project</p>
-                                    </div>
-                                </div>
-                                <span class="text-xs text-gray-400">3 days ago</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+                <button onclick="showSection('projects')" id="nav-projects" class="nav-item w-full text-left px-4 py-3 rounded-r-lg text-sm font-medium">
+                    <svg class="w-4 h-4 inline mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                    </svg>
+                    Projects
+                </button>
                 
-                <!-- Projects Section -->
-                <section id="section-projects" class="p-6 hidden">
-                    <div class="mb-6">
-                        <div class="flex justify-between items-center">
-                            <div>
-                                <h1 class="text-2xl font-bold mb-2">Projects</h1>
-                                <p class="text-gray-400">Manage your architecture projects</p>
-                            </div>
-                            <button class="btn-primary px-4 py-2 rounded-lg font-medium">+ New Project</button>
-                        </div>
-                    </div>
-                    
-                    <!-- Projects Grid -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" id="projects-grid">
-                        <!-- Projects will be populated here -->
-                    </div>
-                    
-                    <!-- Project Detail Modal (hidden by default) -->
-                    <div id="project-detail-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
-                        <div class="bg-dark-card rounded-lg border border-dark-border w-full max-w-4xl max-h-[90vh] overflow-y-auto m-4">
-                            <div class="p-6 border-b border-dark-border">
-                                <div class="flex justify-between items-center">
-                                    <h2 class="text-xl font-bold" id="modal-project-name">Project Details</h2>
-                                    <button onclick="closeProjectDetail()" class="text-gray-400 hover:text-white">✕</button>
-                                </div>
-                            </div>
-                            <div class="p-6" id="project-detail-content">
-                                <!-- Project details will be populated here -->
-                            </div>
-                        </div>
-                    </div>
-                </section>
+                <button onclick="showSection('expenses')" id="nav-expenses" class="nav-item w-full text-left px-4 py-3 rounded-r-lg text-sm font-medium">
+                    <svg class="w-4 h-4 inline mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                    </svg>
+                    Expenses
+                </button>
                 
-                <!-- Expenses Section -->
-                <section id="section-expenses" class="p-6 hidden">
-                    <div class="mb-6">
-                        <div class="flex justify-between items-center">
-                            <div>
-                                <h1 class="text-2xl font-bold mb-2">Expenses</h1>
-                                <p class="text-gray-400">Track and manage project expenses</p>
-                            </div>
-                            <button onclick="showExpenseForm()" class="btn-primary px-4 py-2 rounded-lg font-medium">+ Log Expense</button>
-                        </div>
-                    </div>
-                    
-                    <!-- Expense Filters -->
-                    <div class="metric-card p-4 rounded-lg mb-6">
-                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                            <select class="form-input px-3 py-2 rounded-lg" id="expense-project-filter">
-                                <option value="">All Projects</option>
-                                <option value="skyline-residence">Skyline Residence</option>
-                                <option value="corporate-tower">Corporate Tower</option>
-                                <option value="green-mall">Green Mall Complex</option>
-                            </select>
-                            
-                            <select class="form-input px-3 py-2 rounded-lg" id="expense-category-filter">
-                                <option value="">All Categories</option>
-                                <option value="design-software">Design Software</option>
-                                <option value="materials">Materials</option>
-                                <option value="consultants">Consultants</option>
-                                <option value="travel">Travel</option>
-                                <option value="permits">Permits</option>
-                                <option value="printing">Printing</option>
-                                <option value="models">Models</option>
-                            </select>
-                            
-                            <input type="date" class="form-input px-3 py-2 rounded-lg" id="expense-date-from">
-                            <input type="date" class="form-input px-3 py-2 rounded-lg" id="expense-date-to">
-                        </div>
-                    </div>
-                    
-                    <!-- Expenses Table -->
-                    <div class="data-table rounded-lg overflow-hidden">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-sm">
-                                <thead class="bg-dark-border">
-                                    <tr>
-                                        <th class="text-left p-4 font-medium text-gray-300">Date</th>
-                                        <th class="text-left p-4 font-medium text-gray-300">Description</th>
-                                        <th class="text-left p-4 font-medium text-gray-300">Project</th>
-                                        <th class="text-left p-4 font-medium text-gray-300">Category</th>
-                                        <th class="text-right p-4 font-medium text-gray-300">Amount</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="expenses-tbody">
-                                    <!-- Expenses will be populated here -->
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    
-                    <!-- Expense Form Modal -->
-                    <div id="expense-form-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
-                        <div class="bg-dark-card rounded-lg border border-dark-border w-full max-w-md m-4">
-                            <div class="p-6 border-b border-dark-border">
-                                <h2 class="text-xl font-bold">Log New Expense</h2>
-                            </div>
-                            <form class="p-6 space-y-4" onsubmit="addExpense(event)">
-                                <div>
-                                    <label class="block text-sm font-medium mb-2">Date</label>
-                                    <input type="date" required class="form-input w-full px-3 py-2 rounded-lg" id="new-expense-date">
-                                </div>
-                                
-                                <div>
-                                    <label class="block text-sm font-medium mb-2">Description</label>
-                                    <input type="text" required class="form-input w-full px-3 py-2 rounded-lg" id="new-expense-description" placeholder="e.g., AutoCAD License">
-                                </div>
-                                
-                                <div>
-                                    <label class="block text-sm font-medium mb-2">Project</label>
-                                    <select required class="form-input w-full px-3 py-2 rounded-lg" id="new-expense-project">
-                                        <option value="">Select Project</option>
-                                        <option value="skyline-residence">Skyline Residence</option>
-                                        <option value="corporate-tower">Corporate Tower</option>
-                                        <option value="green-mall">Green Mall Complex</option>
-                                    </select>
-                                </div>
-                                
-                                <div>
-                                    <label class="block text-sm font-medium mb-2">Category</label>
-                                    <select required class="form-input w-full px-3 py-2 rounded-lg" id="new-expense-category">
-                                        <option value="">Select Category</option>
-                                        <option value="design-software">Design Software</option>
-                                        <option value="materials">Materials</option>
-                                        <option value="consultants">Consultants</option>
-                                        <option value="travel">Travel</option>
-                                        <option value="permits">Permits</option>
-                                        <option value="printing">Printing</option>
-                                        <option value="models">Models</option>
-                                    </select>
-                                </div>
-                                
-                                <div>
-                                    <label class="block text-sm font-medium mb-2">Amount (₹)</label>
-                                    <input type="number" required step="0.01" class="form-input w-full px-3 py-2 rounded-lg" id="new-expense-amount" placeholder="0.00">
-                                </div>
-                                
-                                <div class="flex justify-end space-x-3 pt-4">
-                                    <button type="button" onclick="hideExpenseForm()" class="px-4 py-2 text-gray-400 hover:text-white">Cancel</button>
-                                    <button type="submit" class="btn-primary px-4 py-2 rounded-lg">Add Expense</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </section>
+                <button onclick="showSection('time-tracking')" id="nav-time-tracking" class="nav-item w-full text-left px-4 py-3 rounded-r-lg text-sm font-medium">
+                    <svg class="w-4 h-4 inline mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Time Tracking
+                </button>
                 
-                <!-- Time Tracking Section -->
-                <section id="section-time-tracking" class="p-6 hidden">
-                    <div class="mb-6">
-                        <div class="flex justify-between items-center">
-                            <div>
-                                <h1 class="text-2xl font-bold mb-2">Time Tracking</h1>
-                                <p class="text-gray-400">Log time spent on projects</p>
-                            </div>
-                            <button onclick="showTimeForm()" class="btn-primary px-4 py-2 rounded-lg font-medium">+ Log Time</button>
-                        </div>
-                    </div>
-                    
-                    <!-- Weekly Summary -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-                        <div class="metric-card p-6 rounded-lg">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="text-gray-400 text-sm font-medium">This Week</p>
-                                    <p class="text-2xl font-bold text-accent">42.5 hrs</p>
-                                </div>
-                                <div class="text-3xl">⏱️</div>
-                            </div>
-                        </div>
-                        
-                        <div class="metric-card p-6 rounded-lg">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="text-gray-400 text-sm font-medium">Billable Hours</p>
-                                    <p class="text-2xl font-bold text-primary">38.0 hrs</p>
-                                </div>
-                                <div class="text-3xl">💼</div>
-                            </div>
-                        </div>
-                        
-                        <div class="metric-card p-6 rounded-lg">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="text-gray-400 text-sm font-medium">Revenue This Week</p>
-                                    <p class="text-2xl font-bold text-warning">₹1.9L</p>
-                                </div>
-                                <div class="text-3xl">💰</div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Weekly Timesheet -->
-                    <div class="metric-card p-6 rounded-lg">
-                        <h3 class="text-lg font-bold mb-4">Weekly Timesheet</h3>
-                        <div class="data-table rounded-lg overflow-hidden">
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-sm">
-                                    <thead class="bg-dark-border">
-                                        <tr>
-                                            <th class="text-left p-4 font-medium text-gray-300">Date</th>
-                                            <th class="text-left p-4 font-medium text-gray-300">Project</th>
-                                            <th class="text-left p-4 font-medium text-gray-300">Role</th>
-                                            <th class="text-left p-4 font-medium text-gray-300">Description</th>
-                                            <th class="text-right p-4 font-medium text-gray-300">Hours</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="timesheet-tbody">
-                                        <!-- Time entries will be populated here -->
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Time Entry Form Modal -->
-                    <div id="time-form-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
-                        <div class="bg-dark-card rounded-lg border border-dark-border w-full max-w-md m-4">
-                            <div class="p-6 border-b border-dark-border">
-                                <h2 class="text-xl font-bold">Log Time Entry</h2>
-                            </div>
-                            <form class="p-6 space-y-4" onsubmit="addTimeEntry(event)">
-                                <div>
-                                    <label class="block text-sm font-medium mb-2">Date</label>
-                                    <input type="date" required class="form-input w-full px-3 py-2 rounded-lg" id="new-time-date">
-                                </div>
-                                
-                                <div>
-                                    <label class="block text-sm font-medium mb-2">Project</label>
-                                    <select required class="form-input w-full px-3 py-2 rounded-lg" id="new-time-project">
-                                        <option value="">Select Project</option>
-                                        <option value="skyline-residence">Skyline Residence</option>
-                                        <option value="corporate-tower">Corporate Tower</option>
-                                        <option value="green-mall">Green Mall Complex</option>
-                                    </select>
-                                </div>
-                                
-                                <div>
-                                    <label class="block text-sm font-medium mb-2">Role</label>
-                                    <select required class="form-input w-full px-3 py-2 rounded-lg" id="new-time-role">
-                                        <option value="">Select Role</option>
-                                        <option value="architect">Architect</option>
-                                        <option value="junior">Junior Architect</option>
-                                        <option value="draftsman">Draftsman</option>
-                                        <option value="site-engineer">Site Engineer</option>
-                                    </select>
-                                </div>
-                                
-                                <div>
-                                    <label class="block text-sm font-medium mb-2">Hours</label>
-                                    <input type="number" required step="0.25" min="0" max="24" class="form-input w-full px-3 py-2 rounded-lg" id="new-time-hours" placeholder="8.0">
-                                </div>
-                                
-                                <div>
-                                    <label class="block text-sm font-medium mb-2">Description</label>
-                                    <textarea class="form-input w-full px-3 py-2 rounded-lg" id="new-time-description" rows="3" placeholder="Describe the work done..."></textarea>
-                                </div>
-                                
-                                <div class="flex justify-end space-x-3 pt-4">
-                                    <button type="button" onclick="hideTimeForm()" class="px-4 py-2 text-gray-400 hover:text-white">Cancel</button>
-                                    <button type="submit" class="btn-primary px-4 py-2 rounded-lg">Log Time</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </section>
+                <button onclick="showSection('invoices')" id="nav-invoices" class="nav-item w-full text-left px-4 py-3 rounded-r-lg text-sm font-medium">
+                    <svg class="w-4 h-4 inline mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    Invoices
+                </button>
                 
-                <!-- Invoices Section -->
-                <section id="section-invoices" class="p-6 hidden">
-                    <div class="mb-6">
-                        <div class="flex justify-between items-center">
-                            <div>
-                                <h1 class="text-2xl font-bold mb-2">Invoices</h1>
-                                <p class="text-gray-400">Generate and manage project invoices</p>
-                            </div>
-                            <button onclick="showInvoiceForm()" class="btn-primary px-4 py-2 rounded-lg font-medium">+ New Invoice</button>
-                        </div>
-                    </div>
-                    
-                    <!-- Invoice Summary Cards -->
-                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
-                        <div class="metric-card p-6 rounded-lg">
-                            <div class="text-center">
-                                <p class="text-gray-400 text-sm font-medium">Draft</p>
-                                <p class="text-2xl font-bold text-gray-400">3</p>
-                            </div>
-                        </div>
-                        
-                        <div class="metric-card p-6 rounded-lg">
-                            <div class="text-center">
-                                <p class="text-gray-400 text-sm font-medium">Sent</p>
-                                <p class="text-2xl font-bold text-warning">5</p>
-                            </div>
-                        </div>
-                        
-                        <div class="metric-card p-6 rounded-lg">
-                            <div class="text-center">
-                                <p class="text-gray-400 text-sm font-medium">Paid</p>
-                                <p class="text-2xl font-bold text-accent">12</p>
-                            </div>
-                        </div>
-                        
-                        <div class="metric-card p-6 rounded-lg">
-                            <div class="text-center">
-                                <p class="text-gray-400 text-sm font-medium">Overdue</p>
-                                <p class="text-2xl font-bold text-danger">2</p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Invoices Table -->
-                    <div class="data-table rounded-lg overflow-hidden">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-sm">
-                                <thead class="bg-dark-border">
-                                    <tr>
-                                        <th class="text-left p-4 font-medium text-gray-300">Invoice #</th>
-                                        <th class="text-left p-4 font-medium text-gray-300">Project</th>
-                                        <th class="text-left p-4 font-medium text-gray-300">Milestone</th>
-                                        <th class="text-left p-4 font-medium text-gray-300">Date</th>
-                                        <th class="text-right p-4 font-medium text-gray-300">Amount</th>
-                                        <th class="text-center p-4 font-medium text-gray-300">Status</th>
-                                        <th class="text-center p-4 font-medium text-gray-300">Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="invoices-tbody">
-                                    <!-- Invoices will be populated here -->
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    
-                    <!-- Invoice Form Modal -->
-                    <div id="invoice-form-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
-                        <div class="bg-dark-card rounded-lg border border-dark-border w-full max-w-2xl max-h-[90vh] overflow-y-auto m-4">
-                            <div class="p-6 border-b border-dark-border">
-                                <h2 class="text-xl font-bold">Generate Invoice</h2>
-                            </div>
-                            <form class="p-6 space-y-4" onsubmit="generateInvoice(event)">
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div>
-                                        <label class="block text-sm font-medium mb-2">Project</label>
-                                        <select required class="form-input w-full px-3 py-2 rounded-lg" id="new-invoice-project">
-                                            <option value="">Select Project</option>
-                                            <option value="skyline-residence">Skyline Residence</option>
-                                            <option value="corporate-tower">Corporate Tower</option>
-                                            <option value="green-mall">Green Mall Complex</option>
-                                        </select>
-                                    </div>
-                                    
-                                    <div>
-                                        <label class="block text-sm font-medium mb-2">Milestone</label>
-                                        <select required class="form-input w-full px-3 py-2 rounded-lg" id="new-invoice-milestone">
-                                            <option value="">Select Milestone</option>
-                                            <option value="concept">Concept Design</option>
-                                            <option value="schematic">Schematic Design</option>
-                                            <option value="detailed">Detailed Design</option>
-                                            <option value="construction">Construction Docs</option>
-                                            <option value="supervision">Site Supervision</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div>
-                                        <label class="block text-sm font-medium mb-2">Amount (Before GST)</label>
-                                        <input type="number" required step="0.01" class="form-input w-full px-3 py-2 rounded-lg" id="new-invoice-amount" placeholder="0.00">
-                                    </div>
-                                    
-                                    <div>
-                                        <label class="block text-sm font-medium mb-2">GST (18%)</label>
-                                        <input type="number" readonly class="form-input w-full px-3 py-2 rounded-lg bg-dark-border text-gray-400" id="new-invoice-gst" placeholder="0.00">
-                                    </div>
-                                </div>
-                                
-                                <div>
-                                    <label class="block text-sm font-medium mb-2">Description</label>
-                                    <textarea class="form-input w-full px-3 py-2 rounded-lg" id="new-invoice-description" rows="3" placeholder="Describe the work completed..."></textarea>
-                                </div>
-                                
-                                <div class="text-lg font-bold text-center p-4 bg-dark-bg rounded-lg">
-                                    Total Amount: ₹<span id="new-invoice-total">0.00</span>
-                                </div>
-                                
-                                <div class="flex justify-end space-x-3 pt-4">
-                                    <button type="button" onclick="hideInvoiceForm()" class="px-4 py-2 text-gray-400 hover:text-white">Cancel</button>
-                                    <button type="submit" class="btn-primary px-4 py-2 rounded-lg">Generate Invoice</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </section>
-                
-                <!-- Reports Section -->
-                <section id="section-reports" class="p-6 hidden">
-                    <div class="mb-6">
-                        <h1 class="text-2xl font-bold mb-2">Reports</h1>
-                        <p class="text-gray-400">Financial insights and tax summaries</p>
-                    </div>
-                    
-                    <!-- Report Cards -->
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-                        
-                        <!-- Tax Summary -->
-                        <div class="metric-card p-6 rounded-lg">
-                            <h3 class="text-lg font-bold mb-4">Tax Summary (FY 2024-25)</h3>
-                            <div class="space-y-3">
-                                <div class="flex justify-between">
-                                    <span class="text-gray-400">Design Software</span>
-                                    <span class="font-medium">₹3.2L</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-gray-400">Materials</span>
-                                    <span class="font-medium">₹1.8L</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-gray-400">Consultants</span>
-                                    <span class="font-medium">₹2.4L</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-gray-400">Travel</span>
-                                    <span class="font-medium">₹0.8L</span>
-                                </div>
-                                <div class="border-t border-dark-border pt-2">
-                                    <div class="flex justify-between font-bold">
-                                        <span>Total Deductible</span>
-                                        <span class="text-accent">₹8.2L</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Monthly P&L -->
-                        <div class="metric-card p-6 rounded-lg">
-                            <h3 class="text-lg font-bold mb-4">Monthly P&L</h3>
-                            <div class="chart-container h-48">
-                                <canvas id="plChart"></canvas>
-                            </div>
-                        </div>
-                        
-                        <!-- Project Profitability -->
-                        <div class="metric-card p-6 rounded-lg">
-                            <h3 class="text-lg font-bold mb-4">Project Profitability</h3>
-                            <div class="space-y-3">
-                                <div class="flex justify-between items-center">
-                                    <div>
-                                        <p class="font-medium">Skyline Residence</p>
-                                        <p class="text-xs text-gray-400">Revenue: ₹12.0L</p>
-                                    </div>
-                                    <span class="font-bold text-accent">+28%</span>
-                                </div>
-                                
-                                <div class="flex justify-between items-center">
-                                    <div>
-                                        <p class="font-medium">Corporate Tower</p>
-                                        <p class="text-xs text-gray-400">Revenue: ₹18.5L</p>
-                                    </div>
-                                    <span class="font-bold text-accent">+35%</span>
-                                </div>
-                                
-                                <div class="flex justify-between items-center">
-                                    <div>
-                                        <p class="font-medium">Green Mall</p>
-                                        <p class="text-xs text-gray-400">Revenue: ₹24.0L</p>
-                                    </div>
-                                    <span class="font-bold text-accent">+22%</span>
-                                </div>
-                                
-                                <div class="flex justify-between items-center">
-                                    <div>
-                                        <p class="font-medium">Urban Apartments</p>
-                                        <p class="text-xs text-gray-400">Revenue: ₹8.2L</p>
-                                    </div>
-                                    <span class="font-bold text-warning">+15%</span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                    </div>
-                    
-                    <!-- Detailed Reports -->
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        
-                        <!-- Revenue Breakdown Chart -->
-                        <div class="metric-card p-6 rounded-lg">
-                            <h3 class="text-lg font-bold mb-4">Revenue Breakdown (Last 6 Months)</h3>
-                            <div class="chart-container">
-                                <canvas id="revenueChart"></canvas>
-                            </div>
-                        </div>
-                        
-                        <!-- Cash Flow Chart -->
-                        <div class="metric-card p-6 rounded-lg">
-                            <h3 class="text-lg font-bold mb-4">Cash Flow Trend</h3>
-                            <div class="chart-container">
-                                <canvas id="cashFlowChart"></canvas>
-                            </div>
-                        </div>
-                        
-                    </div>
-                    
-                    <!-- Export Buttons -->
-                    <div class="mt-8 flex justify-center space-x-4">
-                        <button class="btn-primary px-6 py-2 rounded-lg font-medium">📊 Export Financial Report</button>
-                        <button class="px-6 py-2 rounded-lg font-medium border border-dark-border hover:bg-dark-border transition-colors">📋 Export Tax Summary</button>
-                    </div>
-                </section>
-                
+                <button onclick="showSection('reports')" id="nav-reports" class="nav-item w-full text-left px-4 py-3 rounded-r-lg text-sm font-medium">
+                    <svg class="w-4 h-4 inline mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    Reports
+                </button>
             </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto">
+            <!-- Dashboard Section -->
+            <section id="section-dashboard" class="p-6">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-white mb-2">Dashboard Overview</h2>
+                    <p class="text-gray-400">Architecture firm accounting dashboard with real-time insights</p>
+                </div>
+
+                <!-- Key Metrics -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" id="dashboard-metrics">
+                    <div class="metric-card p-6 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 text-sm font-medium">Total Revenue</p>
+                                <p class="text-2xl font-bold text-white" id="total-revenue">Loading...</p>
+                            </div>
+                            <div class="bg-accent/20 p-3 rounded-lg">
+                                <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card p-6 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 text-sm font-medium">Active Projects</p>
+                                <p class="text-2xl font-bold text-white" id="active-projects">Loading...</p>
+                            </div>
+                            <div class="bg-primary/20 p-3 rounded-lg">
+                                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card p-6 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 text-sm font-medium">Total Expenses</p>
+                                <p class="text-2xl font-bold text-white" id="total-expenses">Loading...</p>
+                            </div>
+                            <div class="bg-warning/20 p-3 rounded-lg">
+                                <svg class="w-6 h-6 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card p-6 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-400 text-sm font-medium">Pending Invoices</p>
+                                <p class="text-2xl font-bold text-white" id="pending-invoices">Loading...</p>
+                            </div>
+                            <div class="bg-danger/20 p-3 rounded-lg">
+                                <svg class="w-6 h-6 text-danger" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Expense Breakdown Chart -->
+                    <div class="metric-card p-6 rounded-lg">
+                        <h3 class="text-lg font-semibold text-white mb-4">Expense Breakdown</h3>
+                        <div class="h-64 relative">
+                            <canvas id="expenseChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Project Profitability Chart -->
+                    <div class="metric-card p-6 rounded-lg">
+                        <h3 class="text-lg font-semibold text-white mb-4">Project Revenue</h3>
+                        <div class="h-64 relative">
+                            <canvas id="profitChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="section-projects" class="p-6 hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white mb-2">Projects</h2>
+                        <p class="text-gray-400">Manage architecture projects and track progress</p>
+                    </div>
+                    <button class="bg-primary hover:bg-primary-dark px-4 py-2 rounded-lg font-medium transition-colors">
+                        Add New Project
+                    </button>
+                </div>
+
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                    <!-- Projects will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Expenses Section -->
+            <section id="section-expenses" class="p-6 hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white mb-2">Expenses</h2>
+                        <p class="text-gray-400">Track project expenses and overhead costs</p>
+                    </div>
+                    <button class="bg-primary hover:bg-primary-dark px-4 py-2 rounded-lg font-medium transition-colors">
+                        Add Expense
+                    </button>
+                </div>
+
+                <div class="data-table rounded-lg overflow-hidden">
+                    <table class="w-full">
+                        <thead class="bg-dark-card border-b border-dark-border">
+                            <tr>
+                                <th class="text-left p-4 font-semibold text-gray-300">Date</th>
+                                <th class="text-left p-4 font-semibold text-gray-300">Description</th>
+                                <th class="text-left p-4 font-semibold text-gray-300">Project</th>
+                                <th class="text-left p-4 font-semibold text-gray-300">Category</th>
+                                <th class="text-right p-4 font-semibold text-gray-300">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expenses-tbody">
+                            <!-- Expenses will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Time Tracking Section -->
+            <section id="section-time-tracking" class="p-6 hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white mb-2">Time Tracking</h2>
+                        <p class="text-gray-400">Log work hours and track team productivity</p>
+                    </div>
+                    <button class="bg-primary hover:bg-primary-dark px-4 py-2 rounded-lg font-medium transition-colors">
+                        Log Time
+                    </button>
+                </div>
+
+                <div class="data-table rounded-lg overflow-hidden">
+                    <table class="w-full">
+                        <thead class="bg-dark-card border-b border-dark-border">
+                            <tr>
+                                <th class="text-left p-4 font-semibold text-gray-300">Date</th>
+                                <th class="text-left p-4 font-semibold text-gray-300">Project</th>
+                                <th class="text-left p-4 font-semibold text-gray-300">Member</th>
+                                <th class="text-left p-4 font-semibold text-gray-300">Hours</th>
+                                <th class="text-left p-4 font-semibold text-gray-300">Description</th>
+                            </tr>
+                        </thead>
+                        <tbody id="timesheet-tbody">
+                            <!-- Time entries will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Invoices Section -->
+            <section id="section-invoices" class="p-6 hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white mb-2">Invoices</h2>
+                        <p class="text-gray-400">Generate and manage client invoices</p>
+                    </div>
+                    <button class="bg-primary hover:bg-primary-dark px-4 py-2 rounded-lg font-medium transition-colors">
+                        Create Invoice
+                    </button>
+                </div>
+
+                <div class="data-table rounded-lg overflow-hidden">
+                    <table class="w-full">
+                        <thead class="bg-dark-card border-b border-dark-border">
+                            <tr>
+                                <th class="text-left p-4 font-semibold text-gray-300">Invoice ID</th>
+                                <th class="text-left p-4 font-semibold text-gray-300">Project</th>
+                                <th class="text-left p-4 font-semibold text-gray-300">Date</th>
+                                <th class="text-right p-4 font-semibold text-gray-300">Amount</th>
+                                <th class="text-center p-4 font-semibold text-gray-300">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoices-tbody">
+                            <!-- Invoices will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="section-reports" class="p-6 hidden">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-white mb-2">Reports & Analytics</h2>
+                    <p class="text-gray-400">Financial insights and business analytics</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Financial Summary -->
+                    <div class="metric-card p-6 rounded-lg">
+                        <h3 class="text-lg font-semibold text-white mb-4">Financial Summary</h3>
+                        <div id="financial-summary">
+                            <!-- Financial data will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Project Performance -->
+                    <div class="metric-card p-6 rounded-lg">
+                        <h3 class="text-lg font-semibold text-white mb-4">Project Performance</h3>
+                        <div id="project-performance">
+                            <!-- Project performance data will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
         </main>
     </div>
 
     <script>
-        // Demo Data
-        const demoData = {
-            projects: [
-                {
-                    id: 'skyline-residence',
-                    name: 'Skyline Residence',
-                    status: 'active',
-                    client: 'Skyline Properties',
-                    budget: 1200000,
-                    actual: 850000,
-                    progress: 70,
-                    startDate: '2024-01-15',
-                    endDate: '2024-08-15',
-                    description: 'Luxury residential complex with modern amenities',
-                    milestones: [
-                        { name: 'Concept Design', status: 'completed', amount: 240000 },
-                        { name: 'Schematic Design', status: 'completed', amount: 240000 },
-                        { name: 'Detailed Design', status: 'active', amount: 240000 },
-                        { name: 'Construction Docs', status: 'pending', amount: 240000 },
-                        { name: 'Site Supervision', status: 'pending', amount: 240000 }
-                    ]
-                },
-                {
-                    id: 'corporate-tower',
-                    name: 'Corporate Tower',
-                    status: 'active',
-                    client: 'TechCorp Ltd',
-                    budget: 1850000,
-                    actual: 1200000,
-                    progress: 65,
-                    startDate: '2024-02-01',
-                    endDate: '2024-12-01',
-                    description: '25-story corporate office building',
-                    milestones: [
-                        { name: 'Concept Design', status: 'completed', amount: 370000 },
-                        { name: 'Schematic Design', status: 'completed', amount: 370000 },
-                        { name: 'Detailed Design', status: 'active', amount: 370000 },
-                        { name: 'Construction Docs', status: 'pending', amount: 370000 },
-                        { name: 'Site Supervision', status: 'pending', amount: 370000 }
-                    ]
-                },
-                {
-                    id: 'green-mall',
-                    name: 'Green Mall Complex',
-                    status: 'completed',
-                    client: 'Green Retail Ltd',
-                    budget: 2400000,
-                    actual: 2200000,
-                    progress: 100,
-                    startDate: '2023-06-01',
-                    endDate: '2024-03-01',
-                    description: 'Eco-friendly shopping mall with sustainable features',
-                    milestones: [
-                        { name: 'Concept Design', status: 'completed', amount: 480000 },
-                        { name: 'Schematic Design', status: 'completed', amount: 480000 },
-                        { name: 'Detailed Design', status: 'completed', amount: 480000 },
-                        { name: 'Construction Docs', status: 'completed', amount: 480000 },
-                        { name: 'Site Supervision', status: 'completed', amount: 480000 }
-                    ]
-                },
-                {
-                    id: 'urban-apartments',
-                    name: 'Urban Apartments',
-                    status: 'on-hold',
-                    client: 'Urban Living Pvt Ltd',
-                    budget: 820000,
-                    actual: 200000,
-                    progress: 25,
-                    startDate: '2024-03-01',
-                    endDate: '2024-10-01',
-                    description: 'Mid-rise apartment complex in city center',
-                    milestones: [
-                        { name: 'Concept Design', status: 'completed', amount: 164000 },
-                        { name: 'Schematic Design', status: 'pending', amount: 164000 },
-                        { name: 'Detailed Design', status: 'pending', amount: 164000 },
-                        { name: 'Construction Docs', status: 'pending', amount: 164000 },
-                        { name: 'Site Supervision', status: 'pending', amount: 164000 }
-                    ]
-                }
-            ],
-            
-            expenses: [
-                { date: '2024-03-10', description: 'AutoCAD License', project: 'skyline-residence', category: 'design-software', amount: 120000 },
-                { date: '2024-03-09', description: 'Site Survey Travel', project: 'corporate-tower', category: 'travel', amount: 5500 },
-                { date: '2024-03-08', description: 'Structural Consultant Fee', project: 'skyline-residence', category: 'consultants', amount: 85000 },
-                { date: '2024-03-07', description: 'Construction Materials Samples', project: 'green-mall', category: 'materials', amount: 12000 },
-                { date: '2024-03-06', description: 'Building Permits', project: 'corporate-tower', category: 'permits', amount: 45000 },
-                { date: '2024-03-05', description: 'Architectural Model', project: 'skyline-residence', category: 'models', amount: 28000 },
-                { date: '2024-03-04', description: 'Blueprint Printing', project: 'urban-apartments', category: 'printing', amount: 3500 }
-            ],
-            
-            timeEntries: [
-                { date: '2024-03-11', project: 'skyline-residence', role: 'architect', hours: 8, description: 'Detailed floor plan revisions' },
-                { date: '2024-03-11', project: 'corporate-tower', role: 'junior', hours: 6, description: 'Elevation drawings' },
-                { date: '2024-03-10', project: 'skyline-residence', role: 'architect', hours: 7.5, description: 'Client meeting and design review' },
-                { date: '2024-03-10', project: 'green-mall', role: 'draftsman', hours: 8, description: 'Technical drawings completion' },
-                { date: '2024-03-09', project: 'corporate-tower', role: 'site-engineer', hours: 6, description: 'Site inspection and measurements' },
-                { date: '2024-03-08', project: 'skyline-residence', role: 'architect', hours: 8, description: 'Structural coordination' },
-                { date: '2024-03-07', project: 'urban-apartments', role: 'junior', hours: 4, description: 'Preliminary sketches' }
-            ],
-            
-            invoices: [
-                { id: 'INV-2024-089', project: 'skyline-residence', milestone: 'detailed', date: '2024-03-10', amount: 420000, status: 'sent' },
-                { id: 'INV-2024-088', project: 'corporate-tower', milestone: 'schematic', date: '2024-03-05', amount: 370000, status: 'paid' },
-                { id: 'INV-2024-087', project: 'green-mall', milestone: 'supervision', date: '2024-02-28', amount: 480000, status: 'overdue' },
-                { id: 'INV-2024-086', project: 'skyline-residence', milestone: 'schematic', date: '2024-02-15', amount: 240000, status: 'paid' },
-                { id: 'INV-2024-085', project: 'urban-apartments', milestone: 'concept', date: '2024-02-10', amount: 164000, status: 'paid' },
-                { id: 'INV-2024-084', project: 'corporate-tower', milestone: 'concept', date: '2024-02-05', amount: 370000, status: 'paid' }
-            ]
+        // Global state
+        let appData = {
+            projects: [],
+            expenses: [],
+            timeEntries: [],
+            invoices: [],
+            dashboardStats: {}
         };
 
-        // Navigation Functions
+        // API utility functions
+        async function apiCall(endpoint, options = {}) {
+            try {
+                const response = await fetch(`/api${endpoint}`, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...options.headers
+                    },
+                    ...options
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                return data;
+            } catch (error) {
+                console.error(`API call failed for ${endpoint}:`, error);
+                showError(`Failed to load data from ${endpoint}`);
+                throw error;
+            }
+        }
+
+        function showError(message) {
+            const connectionStatus = document.getElementById('connection-status');
+            if (connectionStatus) {
+                connectionStatus.textContent = 'Error';
+                connectionStatus.className = 'text-danger font-semibold';
+            }
+            console.error(message);
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+
+        function formatDate(dateString) {
+            return new Date(dateString).toLocaleDateString('en-IN');
+        }
+
+        // Data loading functions
+        async function loadDashboardData() {
+            try {
+                const [projects, expenses, invoices, dashboardStats] = await Promise.all([
+                    apiCall('/projects'),
+                    apiCall('/expenses'),
+                    apiCall('/invoices'),
+                    apiCall('/dashboard/stats')
+                ]);
+
+                appData.projects = projects.data || [];
+                appData.expenses = expenses.data || [];
+                appData.invoices = invoices.data || [];
+                appData.dashboardStats = dashboardStats.data || {};
+
+                updateDashboardMetrics();
+                updateDashboardCharts();
+                
+                document.getElementById('connection-status').textContent = 'Connected';
+                document.getElementById('connection-status').className = 'text-accent font-semibold';
+            } catch (error) {
+                console.error('Failed to load dashboard data:', error);
+            }
+        }
+
+        async function loadProjects() {
+            try {
+                const response = await apiCall('/projects');
+                appData.projects = response.data || [];
+                renderProjects();
+            } catch (error) {
+                console.error('Failed to load projects:', error);
+            }
+        }
+
+        async function loadExpenses() {
+            try {
+                const response = await apiCall('/expenses');
+                appData.expenses = response.data || [];
+                renderExpenses();
+            } catch (error) {
+                console.error('Failed to load expenses:', error);
+            }
+        }
+
+        async function loadTimeEntries() {
+            try {
+                const response = await apiCall('/time-entries');
+                appData.timeEntries = response.data || [];
+                renderTimesheet();
+            } catch (error) {
+                console.error('Failed to load time entries:', error);
+            }
+        }
+
+        async function loadInvoices() {
+            try {
+                const response = await apiCall('/invoices');
+                appData.invoices = response.data || [];
+                renderInvoices();
+            } catch (error) {
+                console.error('Failed to load invoices:', error);
+            }
+        }
+
+        // Dashboard functions
+        function updateDashboardMetrics() {
+            const stats = appData.dashboardStats;
+            
+            document.getElementById('total-revenue').textContent = 
+                formatCurrency(stats.totalRevenue || 0);
+            document.getElementById('active-projects').textContent = 
+                stats.activeProjects || 0;
+            document.getElementById('total-expenses').textContent = 
+                formatCurrency(stats.totalExpenses || 0);
+            document.getElementById('pending-invoices').textContent = 
+                stats.pendingInvoices || 0;
+        }
+
+        function updateDashboardCharts() {
+            // Expense breakdown chart
+            if (appData.expenses.length > 0) {
+                const expensesByCategory = appData.expenses.reduce((acc, expense) => {
+                    const category = expense.category || 'other';
+                    acc[category] = (acc[category] || 0) + expense.amount;
+                    return acc;
+                }, {});
+
+                const expenseCtx = document.getElementById('expenseChart').getContext('2d');
+                new Chart(expenseCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: Object.keys(expensesByCategory).map(cat => 
+                            cat.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())
+                        ),
+                        datasets: [{
+                            data: Object.values(expensesByCategory),
+                            backgroundColor: [
+                                '#3b82f6', '#10b981', '#f59e0b', '#ef4444',
+                                '#8b5cf6', '#06b6d4', '#f97316', '#84cc16'
+                            ],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'right',
+                                labels: {
+                                    color: '#9ca3af',
+                                    font: { size: 12 }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Project revenue chart
+            if (appData.projects.length > 0) {
+                const profitCtx = document.getElementById('profitChart').getContext('2d');
+                new Chart(profitCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: appData.projects.map(p => p.name || 'Unnamed Project'),
+                        datasets: [{
+                            label: 'Budget',
+                            data: appData.projects.map(p => p.budget || 0),
+                            backgroundColor: 'rgba(59, 130, 246, 0.8)',
+                            borderColor: '#3b82f6',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                labels: { color: '#9ca3af' }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { color: '#9ca3af' },
+                                grid: { color: '#374151' }
+                            },
+                            x: {
+                                ticks: { color: '#9ca3af' },
+                                grid: { color: '#374151' }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Render functions
+        function renderProjects() {
+            const grid = document.getElementById('projects-grid');
+            if (!grid || !appData.projects) return;
+
+            if (appData.projects.length === 0) {
+                grid.innerHTML = '<p class="text-gray-400 col-span-full text-center py-8">No projects found. Create your first project!</p>';
+                return;
+            }
+
+            grid.innerHTML = appData.projects.map(project => {
+                const statusClass = `status-${project.status}`;
+                const progress = Math.round((project.current_amount / project.budget) * 100) || 0;
+                const progressColor = progress >= 70 ? 'bg-accent' : progress >= 40 ? 'bg-warning' : 'bg-primary';
+                
+                return `
+                    <div class="metric-card p-6 rounded-lg cursor-pointer">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-lg font-semibold text-white mb-1">${project.name || 'Unnamed Project'}</h3>
+                                <p class="text-sm text-gray-400">${project.client || 'No client'}</p>
+                            </div>
+                            <span class="px-2 py-1 text-xs font-medium rounded-full ${statusClass}">
+                                ${(project.status || 'unknown').replace('_', ' ')}
+                            </span>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <div>
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span class="text-gray-400">Progress</span>
+                                    <span class="text-white">${progress}%</span>
+                                </div>
+                                <div class="w-full bg-gray-700 rounded-full h-2">
+                                    <div class="${progressColor} h-2 rounded-full" style="width: ${progress}%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between">
+                                <div>
+                                    <p class="text-xs text-gray-400">Budget</p>
+                                    <p class="text-sm font-medium text-white">${formatCurrency(project.budget || 0)}</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-xs text-gray-400">Spent</p>
+                                    <p class="text-sm font-medium text-white">${formatCurrency(project.current_amount || 0)}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderExpenses() {
+            const tbody = document.getElementById('expenses-tbody');
+            if (!tbody || !appData.expenses) return;
+
+            if (appData.expenses.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-gray-400">No expenses found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = appData.expenses.map(expense => {
+                const project = appData.projects.find(p => p.id === expense.project_id);
+                
+                return `
+                    <tr class="data-row">
+                        <td class="p-4">${formatDate(expense.date)}</td>
+                        <td class="p-4">${expense.description || 'No description'}</td>
+                        <td class="p-4">
+                            <span class="text-primary text-sm">${project?.name || 'Unknown Project'}</span>
+                        </td>
+                        <td class="p-4">
+                            <span class="text-gray-400 text-sm">${(expense.category || 'other').replace(/_/g, ' ')}</span>
+                        </td>
+                        <td class="p-4 text-right font-medium">${formatCurrency(expense.amount)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderTimesheet() {
+            const tbody = document.getElementById('timesheet-tbody');
+            if (!tbody || !appData.timeEntries) return;
+
+            if (appData.timeEntries.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-gray-400">No time entries found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = appData.timeEntries.map(entry => {
+                const project = appData.projects.find(p => p.id === entry.project_id);
+                
+                return `
+                    <tr class="data-row">
+                        <td class="p-4">${formatDate(entry.date)}</td>
+                        <td class="p-4">
+                            <span class="text-primary text-sm">${project?.name || 'Unknown Project'}</span>
+                        </td>
+                        <td class="p-4">${entry.team_member || 'Unknown Member'}</td>
+                        <td class="p-4 font-medium">${entry.hours || 0}h</td>
+                        <td class="p-4 text-gray-400">${entry.description || 'No description'}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderInvoices() {
+            const tbody = document.getElementById('invoices-tbody');
+            if (!tbody || !appData.invoices) return;
+
+            if (appData.invoices.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-gray-400">No invoices found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = appData.invoices.map(invoice => {
+                const project = appData.projects.find(p => p.id === invoice.project_id);
+                
+                return `
+                    <tr class="data-row">
+                        <td class="p-4 font-mono text-sm">${invoice.invoice_number}</td>
+                        <td class="p-4">
+                            <span class="text-primary text-sm">${project?.name || 'Unknown Project'}</span>
+                        </td>
+                        <td class="p-4">${formatDate(invoice.date)}</td>
+                        <td class="p-4 text-right font-medium">${formatCurrency(invoice.total_amount)}</td>
+                        <td class="p-4 text-center">
+                            <span class="status-${invoice.status} px-2 py-1 text-xs font-medium rounded-full">
+                                ${(invoice.status || 'unknown').replace('_', ' ')}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Navigation functions
         function showSection(sectionName) {
             // Hide all sections
             document.querySelectorAll('[id^="section-"]').forEach(section => {
@@ -974,562 +780,27 @@
             document.getElementById(`section-${sectionName}`).classList.remove('hidden');
             document.getElementById(`nav-${sectionName}`).classList.add('active');
             
-            // Initialize section-specific content
+            // Load section-specific data
             switch(sectionName) {
                 case 'dashboard':
-                    initDashboard();
+                    loadDashboardData();
                     break;
                 case 'projects':
-                    renderProjects();
+                    loadProjects();
                     break;
                 case 'expenses':
-                    renderExpenses();
+                    loadExpenses();
                     break;
                 case 'time-tracking':
-                    renderTimesheet();
+                    loadTimeEntries();
                     break;
                 case 'invoices':
-                    renderInvoices();
+                    loadInvoices();
                     break;
                 case 'reports':
-                    initReports();
+                    loadDashboardData(); // Reuse dashboard data for reports
                     break;
             }
-        }
-
-        // Dashboard Functions
-        function initDashboard() {
-            // Initialize expense breakdown chart
-            const expenseCtx = document.getElementById('expenseChart').getContext('2d');
-            new Chart(expenseCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Design Software', 'Consultants', 'Materials', 'Travel', 'Permits', 'Models', 'Printing'],
-                    datasets: [{
-                        data: [120000, 85000, 12000, 5500, 45000, 28000, 3500],
-                        backgroundColor: [
-                            '#3b82f6',
-                            '#10b981',
-                            '#f59e0b',
-                            '#ef4444',
-                            '#8b5cf6',
-                            '#06b6d4',
-                            '#f97316'
-                        ],
-                        borderWidth: 0
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            position: 'right',
-                            labels: {
-                                color: '#9ca3af',
-                                font: {
-                                    size: 12
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-
-            // Initialize project profitability chart
-            const profitCtx = document.getElementById('profitChart').getContext('2d');
-            new Chart(profitCtx, {
-                type: 'bar',
-                data: {
-                    labels: ['Skyline Residence', 'Corporate Tower', 'Green Mall', 'Urban Apartments'],
-                    datasets: [{
-                        label: 'Profit Margin %',
-                        data: [28, 35, 22, 15],
-                        backgroundColor: [
-                            'rgba(16, 185, 129, 0.8)',
-                            'rgba(59, 130, 246, 0.8)',
-                            'rgba(245, 158, 11, 0.8)',
-                            'rgba(139, 92, 246, 0.8)'
-                        ],
-                        borderColor: [
-                            '#10b981',
-                            '#3b82f6',
-                            '#f59e0b',
-                            '#8b5cf6'
-                        ],
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            display: false
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: {
-                                color: '#9ca3af'
-                            },
-                            grid: {
-                                color: '#374151'
-                            }
-                        },
-                        x: {
-                            ticks: {
-                                color: '#9ca3af'
-                            },
-                            grid: {
-                                color: '#374151'
-                            }
-                        }
-                    }
-                }
-            });
-        }
-
-        // Projects Functions
-        function renderProjects() {
-            const grid = document.getElementById('projects-grid');
-            grid.innerHTML = demoData.projects.map(project => {
-                const statusClass = `status-${project.status}`;
-                const progressColor = project.progress >= 70 ? 'bg-accent' : project.progress >= 40 ? 'bg-warning' : 'bg-primary';
-                
-                return `
-                    <div class="metric-card p-6 rounded-lg cursor-pointer" onclick="showProjectDetail('${project.id}')">
-                        <div class="flex justify-between items-start mb-4">
-                            <h3 class="text-lg font-bold">${project.name}</h3>
-                            <span class="${statusClass} px-2 py-1 rounded-full text-xs font-medium">
-                                ${project.status.replace('-', ' ').toUpperCase()}
-                            </span>
-                        </div>
-                        
-                        <p class="text-gray-400 text-sm mb-3">${project.client}</p>
-                        <p class="text-gray-400 text-sm mb-4">${project.description}</p>
-                        
-                        <div class="space-y-2">
-                            <div class="flex justify-between text-sm">
-                                <span class="text-gray-400">Budget:</span>
-                                <span>₹${(project.budget / 100000).toFixed(1)}L</span>
-                            </div>
-                            <div class="flex justify-between text-sm">
-                                <span class="text-gray-400">Spent:</span>
-                                <span>₹${(project.actual / 100000).toFixed(1)}L</span>
-                            </div>
-                            <div class="flex justify-between text-sm">
-                                <span class="text-gray-400">Progress:</span>
-                                <span>${project.progress}%</span>
-                            </div>
-                        </div>
-                        
-                        <div class="mt-4">
-                            <div class="w-full bg-dark-border rounded-full h-2">
-                                <div class="${progressColor} h-2 rounded-full transition-all duration-300" style="width: ${project.progress}%"></div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function showProjectDetail(projectId) {
-            const project = demoData.projects.find(p => p.id === projectId);
-            if (!project) return;
-            
-            document.getElementById('modal-project-name').textContent = project.name;
-            
-            const content = `
-                <div class="space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="space-y-4">
-                            <h3 class="text-lg font-bold">Project Details</h3>
-                            <div class="space-y-2">
-                                <div class="flex justify-between">
-                                    <span class="text-gray-400">Client:</span>
-                                    <span>${project.client}</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-gray-400">Status:</span>
-                                    <span class="status-${project.status} px-2 py-1 rounded-full text-xs font-medium">
-                                        ${project.status.replace('-', ' ').toUpperCase()}
-                                    </span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-gray-400">Start Date:</span>
-                                    <span>${project.startDate}</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-gray-400">End Date:</span>
-                                    <span>${project.endDate}</span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="space-y-4">
-                            <h3 class="text-lg font-bold">Financial Summary</h3>
-                            <div class="space-y-2">
-                                <div class="flex justify-between">
-                                    <span class="text-gray-400">Total Budget:</span>
-                                    <span class="font-bold">₹${(project.budget / 100000).toFixed(1)}L</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-gray-400">Amount Spent:</span>
-                                    <span class="font-bold text-warning">₹${(project.actual / 100000).toFixed(1)}L</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-gray-400">Remaining:</span>
-                                    <span class="font-bold text-accent">₹${((project.budget - project.actual) / 100000).toFixed(1)}L</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-gray-400">Progress:</span>
-                                    <span class="font-bold">${project.progress}%</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div>
-                        <h3 class="text-lg font-bold mb-4">Milestones</h3>
-                        <div class="space-y-3">
-                            ${project.milestones.map(milestone => `
-                                <div class="flex justify-between items-center p-3 bg-dark-bg rounded-lg">
-                                    <div class="flex items-center space-x-3">
-                                        <div class="w-3 h-3 rounded-full ${milestone.status === 'completed' ? 'bg-accent' : milestone.status === 'active' ? 'bg-warning' : 'bg-gray-600'}"></div>
-                                        <span class="${milestone.status === 'pending' ? 'text-gray-400' : ''}">${milestone.name}</span>
-                                    </div>
-                                    <div class="text-right">
-                                        <div class="font-medium">₹${(milestone.amount / 100000).toFixed(1)}L</div>
-                                        <div class="text-xs text-gray-400 capitalize">${milestone.status}</div>
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                </div>
-            `;
-            
-            document.getElementById('project-detail-content').innerHTML = content;
-            document.getElementById('project-detail-modal').classList.remove('hidden');
-        }
-
-        function closeProjectDetail() {
-            document.getElementById('project-detail-modal').classList.add('hidden');
-        }
-
-        // Expenses Functions
-        function renderExpenses() {
-            const tbody = document.getElementById('expenses-tbody');
-            tbody.innerHTML = demoData.expenses.map(expense => `
-                <tr class="data-row">
-                    <td class="p-4">${expense.date}</td>
-                    <td class="p-4">${expense.description}</td>
-                    <td class="p-4">
-                        <span class="text-primary text-sm">${expense.project.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase())}</span>
-                    </td>
-                    <td class="p-4">
-                        <span class="px-2 py-1 bg-dark-border rounded-full text-xs">
-                            ${expense.category.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase())}
-                        </span>
-                    </td>
-                    <td class="p-4 text-right font-medium">₹${expense.amount.toLocaleString()}</td>
-                </tr>
-            `).join('');
-        }
-
-        function showExpenseForm() {
-            document.getElementById('new-expense-date').value = new Date().toISOString().split('T')[0];
-            document.getElementById('expense-form-modal').classList.remove('hidden');
-        }
-
-        function hideExpenseForm() {
-            document.getElementById('expense-form-modal').classList.add('hidden');
-        }
-
-        function addExpense(event) {
-            event.preventDefault();
-            
-            const newExpense = {
-                date: document.getElementById('new-expense-date').value,
-                description: document.getElementById('new-expense-description').value,
-                project: document.getElementById('new-expense-project').value,
-                category: document.getElementById('new-expense-category').value,
-                amount: parseFloat(document.getElementById('new-expense-amount').value)
-            };
-            
-            demoData.expenses.unshift(newExpense);
-            renderExpenses();
-            hideExpenseForm();
-            
-            // Reset form
-            event.target.reset();
-        }
-
-        // Time Tracking Functions
-        function renderTimesheet() {
-            const tbody = document.getElementById('timesheet-tbody');
-            tbody.innerHTML = demoData.timeEntries.map(entry => `
-                <tr class="data-row">
-                    <td class="p-4">${entry.date}</td>
-                    <td class="p-4">
-                        <span class="text-primary text-sm">${entry.project.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase())}</span>
-                    </td>
-                    <td class="p-4">
-                        <span class="px-2 py-1 bg-dark-border rounded-full text-xs capitalize">
-                            ${entry.role.replace('-', ' ')}
-                        </span>
-                    </td>
-                    <td class="p-4 text-gray-400">${entry.description}</td>
-                    <td class="p-4 text-right font-medium">${entry.hours}h</td>
-                </tr>
-            `).join('');
-        }
-
-        function showTimeForm() {
-            document.getElementById('new-time-date').value = new Date().toISOString().split('T')[0];
-            document.getElementById('time-form-modal').classList.remove('hidden');
-        }
-
-        function hideTimeForm() {
-            document.getElementById('time-form-modal').classList.add('hidden');
-        }
-
-        function addTimeEntry(event) {
-            event.preventDefault();
-            
-            const newEntry = {
-                date: document.getElementById('new-time-date').value,
-                project: document.getElementById('new-time-project').value,
-                role: document.getElementById('new-time-role').value,
-                hours: parseFloat(document.getElementById('new-time-hours').value),
-                description: document.getElementById('new-time-description').value
-            };
-            
-            demoData.timeEntries.unshift(newEntry);
-            renderTimesheet();
-            hideTimeForm();
-            
-            // Reset form
-            event.target.reset();
-        }
-
-        // Invoices Functions
-        function renderInvoices() {
-            const tbody = document.getElementById('invoices-tbody');
-            tbody.innerHTML = demoData.invoices.map(invoice => `
-                <tr class="data-row">
-                    <td class="p-4 font-mono text-sm">${invoice.id}</td>
-                    <td class="p-4">
-                        <span class="text-primary text-sm">${invoice.project.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase())}</span>
-                    </td>
-                    <td class="p-4 capitalize">${invoice.milestone.replace('-', ' ')}</td>
-                    <td class="p-4">${invoice.date}</td>
-                    <td class="p-4 text-right font-medium">₹${(invoice.amount / 100000).toFixed(1)}L</td>
-                    <td class="p-4 text-center">
-                        <span class="status-${invoice.status} font-medium capitalize">${invoice.status}</span>
-                    </td>
-                    <td class="p-4 text-center">
-                        <button class="text-primary hover:text-blue-300 text-sm">View</button>
-                    </td>
-                </tr>
-            `).join('');
-        }
-
-        function showInvoiceForm() {
-            document.getElementById('invoice-form-modal').classList.remove('hidden');
-            
-            // Add event listener for amount calculation
-            const amountInput = document.getElementById('new-invoice-amount');
-            const gstInput = document.getElementById('new-invoice-gst');
-            const totalSpan = document.getElementById('new-invoice-total');
-            
-            amountInput.addEventListener('input', function() {
-                const amount = parseFloat(this.value) || 0;
-                const gst = amount * 0.18;
-                const total = amount + gst;
-                
-                gstInput.value = gst.toFixed(2);
-                totalSpan.textContent = total.toFixed(2);
-            });
-        }
-
-        function hideInvoiceForm() {
-            document.getElementById('invoice-form-modal').classList.add('hidden');
-        }
-
-        function generateInvoice(event) {
-            event.preventDefault();
-            
-            const amount = parseFloat(document.getElementById('new-invoice-amount').value);
-            const totalAmount = amount * 1.18; // Including GST
-            
-            const newInvoice = {
-                id: `INV-2024-${String(Date.now()).slice(-3)}`,
-                project: document.getElementById('new-invoice-project').value,
-                milestone: document.getElementById('new-invoice-milestone').value,
-                date: new Date().toISOString().split('T')[0],
-                amount: totalAmount,
-                status: 'draft'
-            };
-            
-            demoData.invoices.unshift(newInvoice);
-            renderInvoices();
-            hideInvoiceForm();
-            
-            // Reset form
-            event.target.reset();
-            document.getElementById('new-invoice-gst').value = '';
-            document.getElementById('new-invoice-total').textContent = '0.00';
-        }
-
-        // Reports Functions
-        function initReports() {
-            // Monthly P&L Chart
-            const plCtx = document.getElementById('plChart').getContext('2d');
-            new Chart(plCtx, {
-                type: 'line',
-                data: {
-                    labels: ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'],
-                    datasets: [
-                        {
-                            label: 'Revenue',
-                            data: [580000, 620000, 750000, 680000, 720000, 820000],
-                            borderColor: '#10b981',
-                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
-                            tension: 0.4
-                        },
-                        {
-                            label: 'Expenses',
-                            data: [180000, 195000, 220000, 200000, 210000, 240000],
-                            borderColor: '#ef4444',
-                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                            tension: 0.4
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            labels: {
-                                color: '#9ca3af'
-                            }
-                        }
-                    },
-                    scales: {
-                        y: {
-                            ticks: {
-                                color: '#9ca3af'
-                            },
-                            grid: {
-                                color: '#374151'
-                            }
-                        },
-                        x: {
-                            ticks: {
-                                color: '#9ca3af'
-                            },
-                            grid: {
-                                color: '#374151'
-                            }
-                        }
-                    }
-                }
-            });
-
-            // Revenue Breakdown Chart
-            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
-            new Chart(revenueCtx, {
-                type: 'bar',
-                data: {
-                    labels: ['Concept', 'Schematic', 'Detailed', 'Construction', 'Supervision'],
-                    datasets: [{
-                        label: 'Revenue by Milestone',
-                        data: [480000, 520000, 380000, 420000, 360000],
-                        backgroundColor: [
-                            'rgba(59, 130, 246, 0.8)',
-                            'rgba(16, 185, 129, 0.8)',
-                            'rgba(245, 158, 11, 0.8)',
-                            'rgba(139, 92, 246, 0.8)',
-                            'rgba(6, 182, 212, 0.8)'
-                        ]
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            display: false
-                        }
-                    },
-                    scales: {
-                        y: {
-                            ticks: {
-                                color: '#9ca3af'
-                            },
-                            grid: {
-                                color: '#374151'
-                            }
-                        },
-                        x: {
-                            ticks: {
-                                color: '#9ca3af'
-                            },
-                            grid: {
-                                color: '#374151'
-                            }
-                        }
-                    }
-                }
-            });
-
-            // Cash Flow Chart
-            const cashFlowCtx = document.getElementById('cashFlowChart').getContext('2d');
-            new Chart(cashFlowCtx, {
-                type: 'line',
-                data: {
-                    labels: ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'],
-                    datasets: [{
-                        label: 'Cash Flow',
-                        data: [400000, 425000, 530000, 480000, 510000, 580000],
-                        borderColor: '#3b82f6',
-                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
-                        tension: 0.4,
-                        fill: true
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            display: false
-                        }
-                    },
-                    scales: {
-                        y: {
-                            ticks: {
-                                color: '#9ca3af'
-                            },
-                            grid: {
-                                color: '#374151'
-                            }
-                        },
-                        x: {
-                            ticks: {
-                                color: '#9ca3af'
-                            },
-                            grid: {
-                                color: '#374151'
-                            }
-                        }
-                    }
-                }
-            });
         }
 
         // Initialize app

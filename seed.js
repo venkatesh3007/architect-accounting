@@ -1,6 +1,6 @@
 const { v4: uuidv4 } = require('uuid');
 const moment = require('moment');
-const { db, createTables, queries, dbRun } = require('./database-sqlite3');
+const { db, createTables, queries, dbRun } = require('./database');
 
 // Clear existing data and create fresh tables
 const resetDatabase = async () => {
